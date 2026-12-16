@@ -51,11 +51,8 @@
 
   <properties>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-    <spring-boot.version>4.1.1</spring-boot.version>
-    <!-- Jackson as in CIB seven and cibseven-mcp-restapi: Spring Boot 4.1.1 manages 2.21.5 / 3.1.5 (CVEs) -->
-    <version.jackson>2.21.7</version.jackson>
-    <version.jackson3>3.1.7</version.jackson3>
-    <logback.version>1.5.38</logback.version>
+    <spring-boot.version>4.1.3</spring-boot.version>
+    <!-- Jackson (2.x and 3.x) and Logback are managed by the Spring Boot BOM; do not pin them here. -->
 
     <!-- release-parent's compiler configuration reads version.java -->
     <version.java>17</version.java>
@@ -79,40 +76,11 @@
   <dependencyManagement>
     <dependencies>
       <dependency>
-        <groupId>com.fasterxml.jackson</groupId>
-        <artifactId>jackson-bom</artifactId>
-        <version>${version.jackson}</version>
-        <type>pom</type>
-        <scope>import</scope>
-      </dependency>
-      <dependency>
-        <groupId>tools.jackson</groupId>
-        <artifactId>jackson-bom</artifactId>
-        <version>${version.jackson3}</version>
-        <type>pom</type>
-        <scope>import</scope>
-      </dependency>
-      <dependency>
         <groupId>org.springframework.boot</groupId>
         <artifactId>spring-boot-dependencies</artifactId>
         <version>${spring-boot.version}</version>
         <type>pom</type>
         <scope>import</scope>
-      </dependency>
-
-      <!-- Override the Spring Boot BOM's managed Logback to the latest 1.5.x.
-           Applied here (not just in the library) because dependencyManagement
-           is not transitive, so this runtime app would otherwise ship the
-           BOM default. Local entries take precedence over imported BOMs. -->
-      <dependency>
-        <groupId>ch.qos.logback</groupId>
-        <artifactId>logback-classic</artifactId>
-        <version>${logback.version}</version>
-      </dependency>
-      <dependency>
-        <groupId>ch.qos.logback</groupId>
-        <artifactId>logback-core</artifactId>
-        <version>${logback.version}</version>
       </dependency>
 
       <!-- Pin transitive versions to resolve DependencyConvergence conflicts.
@@ -136,7 +104,7 @@
     <dependency>
       <groupId>org.cibseven.mcp</groupId>
       <artifactId>cibseven-mcp-restapi</artifactId>
-      <version>0.0.6</version>
+      <version>0.0.7</version>
     </dependency>
 
     <dependency>
